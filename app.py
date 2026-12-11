@@ -21,167 +21,257 @@ st.set_page_config(
 BASE_DIR = Path(__file__).resolve().parent
 MODEL_DIR = BASE_DIR / "models"
 
-# ================= PROFESSIONAL CSS =================
+# ================= PROFESSIONAL AI CSS =================
 
 st.markdown("""
 <style>
 
 .stApp {
-    background: #f3f6fc;
-    color: #172b4d;
+    background:
+        radial-gradient(ellipse at 10% 5%, rgba(0, 194, 255, 0.16), transparent 35%),
+        radial-gradient(ellipse at 90% 20%, rgba(89, 76, 255, 0.14), transparent 35%),
+        linear-gradient(135deg, #050b18 0%, #0a1428 50%, #07101f 100%);
+    color: #eaf6ff;
 }
 
 header[data-testid="stHeader"] {
-    background: transparent;
+    background: rgba(5, 11, 24, 0.7);
 }
 
 .block-container {
-    max-width: 1200px;
+    max-width: 1350px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
 .main-title {
-    background: linear-gradient(120deg, #102a43, #176b87, #2196b5);
-    padding: 42px 25px;
-    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0, 225, 255, 0.20), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(80, 75, 255, 0.25), transparent 40%),
+        linear-gradient(120deg, #0b1930, #102c50, #101b3d);
+    padding: 65px 30px;
+    border-radius: 25px;
     text-align: center;
     color: white;
-    margin-bottom: 25px;
-    box-shadow: 0 8px 25px rgba(16,42,67,0.15);
+    margin-bottom: 30px;
+    border: 1px solid rgba(0, 212, 255, 0.35);
+    box-shadow: 0 0 30px rgba(0, 190, 255, 0.12),
+                0 15px 50px rgba(0, 0, 0, 0.35);
 }
 
 .main-title h1 {
-    color: white !important;
-    font-size: 34px;
-    font-weight: 800;
-    margin-bottom: 10px;
+    color: #ffffff !important;
+    font-size: 42px;
+    font-weight: 850;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
+    text-shadow: 0 0 22px rgba(0, 220, 255, 0.4);
 }
 
 .main-title p {
-    color: #e5f3fa !important;
-    font-size: 16px;
+    color: #b9eaff !important;
+    font-size: 17px;
+    letter-spacing: 0.5px;
 }
 
 .section-title {
-    color: #102a43;
-    font-size: 23px;
-    font-weight: 750;
-    margin-top: 15px;
-    margin-bottom: 15px;
+    color: #63e5ff;
+    font-size: 25px;
+    font-weight: 800;
+    margin-top: 22px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px rgba(0, 210, 255, 0.22);
 }
 
 .info-card {
-    background: white;
-    border: 1px solid #e0e8f0;
-    border-radius: 16px;
-    padding: 22px;
-    min-height: 125px;
-    box-shadow: 0 4px 15px rgba(16,42,67,0.04);
+    background: linear-gradient(145deg, rgba(20, 43, 72, 0.95), rgba(11, 25, 47, 0.95));
+    border: 1px solid rgba(0, 207, 255, 0.30);
+    border-radius: 18px;
+    padding: 25px;
+    min-height: 135px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+    transition: 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: #00d9ff;
+    box-shadow: 0 0 22px rgba(0, 217, 255, 0.18);
 }
 
 .info-card h4 {
-    color: #62758a;
-    font-size: 14px;
-    margin-bottom: 12px;
+    color: #8eabc8;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-bottom: 14px;
 }
 
 .info-card h2 {
-    color: #102a43;
-    font-size: 27px;
+    color: #66e7ff;
+    font-size: 30px;
+    font-weight: 850;
     margin: 0;
 }
 
 .result-card {
-    background: white;
-    padding: 35px 20px;
-    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(17, 42, 72, 0.98), rgba(9, 22, 43, 0.98));
+    padding: 40px 25px;
+    border-radius: 22px;
     text-align: center;
-    border: 1px solid #e0e8f0;
-    box-shadow: 0 5px 20px rgba(16,42,67,0.06);
-    margin-top: 12px;
+    border: 1px solid rgba(0, 210, 255, 0.35);
+    box-shadow: 0 0 30px rgba(0, 190, 255, 0.10);
+    margin-top: 15px;
 }
 
 .positive {
-    color: #139568;
-    font-size: 36px;
-    font-weight: 800;
+    color: #35f0b0;
+    font-size: 39px;
+    font-weight: 850;
+    text-shadow: 0 0 18px rgba(53, 240, 176, 0.25);
 }
 
 .negative {
-    color: #dc4c4c;
-    font-size: 36px;
-    font-weight: 800;
+    color: #ff6b85;
+    font-size: 39px;
+    font-weight: 850;
+    text-shadow: 0 0 18px rgba(255, 107, 133, 0.25);
 }
 
 .result-subtitle {
-    color: #64748b;
-    font-size: 14px;
+    color: #a8bfd8;
+    font-size: 15px;
 }
 
 .resource-card {
-    background: white;
-    border: 1px solid #e0e8f0;
-    padding: 20px;
-    border-radius: 15px;
-    min-height: 135px;
-    margin-bottom: 12px;
+    background: linear-gradient(145deg, rgba(19, 42, 70, 0.96), rgba(10, 23, 43, 0.96));
+    border: 1px solid rgba(91, 190, 255, 0.24);
+    padding: 23px;
+    border-radius: 18px;
+    min-height: 145px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.20);
+    transition: 0.3s ease;
+}
+
+.resource-card:hover {
+    transform: translateY(-4px);
+    border-color: #00d9ff;
+    box-shadow: 0 0 22px rgba(0, 210, 255, 0.13);
 }
 
 .resource-card h4 {
-    color: #102a43;
-    margin-bottom: 10px;
+    color: #63e5ff;
+    margin-bottom: 12px;
+    font-size: 18px;
 }
 
 .resource-card p {
-    color: #64748b;
+    color: #b4c9df;
     font-size: 14px;
+    line-height: 1.7;
 }
 
-div.stButton > button {
-    background: linear-gradient(120deg, #176b87, #2196b5);
-    color: white;
-    border: none;
-    border-radius: 10px;
-    font-weight: 700;
-    padding: 12px;
-    min-height: 48px;
-    transition: 0.2s;
+div.stButton > button,
+div[data-testid="stDownloadButton"] > button,
+div[data-testid="stLinkButton"] > a {
+    background: linear-gradient(110deg, #087fae, #05b9d6, #3769ed);
+    color: white !important;
+    border: 1px solid rgba(100, 235, 255, 0.45);
+    border-radius: 12px;
+    font-weight: 750;
+    padding: 12px 15px;
+    min-height: 49px;
+    box-shadow: 0 5px 18px rgba(0, 180, 255, 0.18);
+    transition: 0.25s ease;
 }
 
-div.stButton > button:hover {
-    background: #102a43;
-    color: white;
-    border: none;
+div.stButton > button:hover,
+div[data-testid="stDownloadButton"] > button:hover,
+div[data-testid="stLinkButton"] > a:hover {
+    background: linear-gradient(110deg, #075c87, #087fae);
+    border-color: #6beaff;
+    transform: translateY(-2px);
+    box-shadow: 0 0 22px rgba(0, 210, 255, 0.35);
 }
 
 .stTextArea textarea {
-    border-radius: 12px;
-    border: 1px solid #d5e0eb;
-    background: white;
+    background: rgba(13, 30, 53, 0.96) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(0, 208, 255, 0.4) !important;
+    border-radius: 14px;
+}
+
+.stTextArea textarea::placeholder {
+    color: #8caac5 !important;
 }
 
 div[data-testid="stSelectbox"] {
-    background: white;
-    border-radius: 10px;
+    background: rgba(14, 31, 54, 0.95);
+    border-radius: 12px;
+}
+
+div[data-testid="stSelectbox"] label,
+div[data-testid="stTextArea"] label {
+    color: #c7e5fa !important;
 }
 
 div[data-testid="stMetric"] {
-    background: white;
-    padding: 18px;
+    background: rgba(17, 40, 68, 0.95);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(0, 205, 255, 0.25);
+}
+
+div[data-testid="stMetric"] label {
+    color: #a9c8e4 !important;
+}
+
+div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+    color: #61e5ff !important;
+}
+
+.stApp p,
+.stApp label,
+.stApp li {
+    color: #c5d9ed;
+}
+
+.stCaption {
+    color: #94b4d1 !important;
+}
+
+div[data-testid="stAlert"] {
+    border-radius: 12px;
+}
+
+div[data-testid="stProgressBar"] > div {
+    background: rgba(70, 105, 140, 0.3);
+}
+
+div[data-testid="stProgressBar"] > div > div {
+    background: linear-gradient(90deg, #00b9df, #5479ff);
+}
+
+div[data-testid="stExpander"] {
+    background: rgba(13, 29, 51, 0.95);
+    border: 1px solid rgba(0, 205, 255, 0.25);
     border-radius: 14px;
-    border: 1px solid #e0e8f0;
 }
 
 hr {
-    border-color: #dce5ed;
+    border-color: rgba(0, 205, 255, 0.22);
 }
 
 .footer {
     text-align: center;
-    color: #718096;
-    padding: 20px;
+    color: #8caac5;
+    padding: 25px;
     font-size: 13px;
+    background: rgba(12, 27, 48, 0.7);
+    border-radius: 15px;
+    border: 1px solid rgba(0, 205, 255, 0.18);
 }
 
 </style>
