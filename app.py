@@ -455,6 +455,18 @@ with r1:
     </div>
     """, unsafe_allow_html=True)
 
+    st.link_button(
+        "💻 Dataset & Source Code",
+        "https://github.com/muhammad-abdullah306/Customer-Sentiment-Analysis",
+        use_container_width=True
+    )
+
+    st.link_button(
+        "⬇️ Download Dataset (CSV)",
+        "https://raw.githubusercontent.com/muhammad-abdullah306/Customer-Sentiment-Analysis/main/clothing_reviews.csv",
+        use_container_width=True
+    )
+
 with r2:
     st.markdown("""
     <div class="resource-card">
