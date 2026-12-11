@@ -608,6 +608,12 @@ with r4:
     else:
         st.warning("Presentation file not found. Please check the uploaded PowerPoint file name.")
 
+    st.link_button(
+        "▶️ Watch Project Video",
+        "https://www.youtube.com/",
+        use_container_width=True
+    )
+
 # ================= SOCIAL LINKS =================
 
 st.divider()
