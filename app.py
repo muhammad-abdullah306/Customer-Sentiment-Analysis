@@ -317,39 +317,6 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-# ================= TOP INFORMATION CARDS =================
-
-st.markdown('<div class="section-title">📊 Project Overview</div>',
-            unsafe_allow_html=True)
-
-a, b, c = st.columns(3)
-
-with a:
-    st.markdown("""
-    <div class="info-card">
-        <h4>BEST PERFORMING MODEL</h4>
-        <h2>🧠 LSTM</h2>
-    </div>
-    """, unsafe_allow_html=True)
-
-with b:
-    st.markdown("""
-    <div class="info-card">
-        <h4>LSTM ACCURACY</h4>
-        <h2>92.73%</h2>
-    </div>
-    """, unsafe_allow_html=True)
-
-with c:
-    st.markdown("""
-    <div class="info-card">
-        <h4>LSTM MACRO F1</h4>
-        <h2>83.63%</h2>
-    </div>
-    """, unsafe_allow_html=True)
-
-st.write("")
-
 # ================= SENTIMENT ANALYSIS SECTION =================
 
 st.markdown('<div class="section-title">🔍 Analyze Customer Review</div>',
