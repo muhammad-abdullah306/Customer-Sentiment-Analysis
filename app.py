@@ -499,23 +499,57 @@ with r2:
     </div>
     """, unsafe_allow_html=True)
 
+# ================= PROJECT REPORT & PRESENTATION DOWNLOAD =================
+
 r3, r4 = st.columns(2)
 
 with r3:
     st.markdown("""
     <div class="resource-card">
         <h4>📄 Project Report</h4>
-        <p>Project report link will be added soon.</p>
+        <p>Download the complete Customer Sentiment Analysis AI project report in Microsoft Word format.</p>
     </div>
     """, unsafe_allow_html=True)
+
+    report_path = BASE_DIR / "Customer_Sentiment_Analysis_Report.docx"
+
+    if report_path.exists():
+        with open(report_path, "rb") as file:
+            report_data = file.read()
+
+        st.download_button(
+            label="📄 Download Project Report (Word)",
+            data=report_data,
+            file_name="Customer_Sentiment_Analysis_Report.docx",
+            mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            use_container_width=True
+        )
+    else:
+        st.warning("Project Report file not found. Please check the uploaded Word file name.")
 
 with r4:
     st.markdown("""
     <div class="resource-card">
-        <h4>🎥 Presentation & YouTube Video</h4>
-        <p>Presentation and YouTube demonstration links will be added soon.</p>
+        <h4>📊 Project Presentation</h4>
+        <p>Download the Customer Sentiment Analysis AI university presentation in PowerPoint format.</p>
     </div>
     """, unsafe_allow_html=True)
+
+    presentation_path = BASE_DIR / "Customer_Sentiment_Analysis_Presentation.pptx"
+
+    if presentation_path.exists():
+        with open(presentation_path, "rb") as file:
+            presentation_data = file.read()
+
+        st.download_button(
+            label="📊 Download Presentation (PowerPoint)",
+            data=presentation_data,
+            file_name="Customer_Sentiment_Analysis_Presentation.pptx",
+            mime="application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            use_container_width=True
+        )
+    else:
+        st.warning("Presentation file not found. Please check the uploaded PowerPoint file name.")
 
 # ================= SOCIAL LINKS =================
 
