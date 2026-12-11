@@ -449,9 +449,7 @@ with r1:
     st.markdown("""
     <div class="resource-card">
         <h4>📊 Dataset & Code Details</h4>
-        <p>Dataset: Women's Clothing E-Commerce Reviews</p>
-        <p>Models: Basic RNN and LSTM</p>
-        <p>Task: Positive and Negative Sentiment Classification</p>
+        <p>Access the complete project source code and download the original dataset.</p>
     </div>
     """, unsafe_allow_html=True)
 
