@@ -2,8 +2,10 @@
 import json
 import pickle
 from pathlib import Path
+from io import BytesIO
 
 import numpy as np
+import pandas as pd
 import streamlit as st
 import tensorflow as tf
 from tensorflow.keras.preprocessing.sequence import pad_sequences
@@ -319,7 +321,6 @@ if st.button("🚀 Analyze Sentiment", type="primary",
 
         max_length = int(config.get("max_length", 100))
 
-        # Convert text into sequence
         sequence = tokenizer.texts_to_sequences([review])
 
         padded = pad_sequences(
@@ -329,7 +330,6 @@ if st.button("🚀 Analyze Sentiment", type="primary",
             truncating="post"
         )
 
-        # Model prediction
         probability = float(
             selected_model.predict(padded, verbose=0)[0][0]
         )
@@ -347,7 +347,6 @@ if st.button("🚀 Analyze Sentiment", type="primary",
             result_class = "negative"
             emoji = "☹️"
 
-        # Display result
         st.divider()
 
         st.markdown(
@@ -459,11 +458,37 @@ with r1:
         use_container_width=True
     )
 
-    st.link_button(
-        "⬇️ Download Dataset (CSV)",
-        "https://raw.githubusercontent.com/muhammad-abdullah306/Customer-Sentiment-Analysis/main/clothing_reviews.csv",
-        use_container_width=True
-    )
+    # Excel file creation from original CSV
+    @st.cache_data
+    def get_excel_file():
+
+        csv_url = "https://raw.githubusercontent.com/muhammad-abdullah306/Customer-Sentiment-Analysis/main/clothing_reviews.csv"
+
+        df = pd.read_csv(csv_url)
+
+        output = BytesIO()
+
+        with pd.ExcelWriter(output, engine="openpyxl") as writer:
+            df.to_excel(
+                writer,
+                index=False,
+                sheet_name="Customer Reviews"
+            )
+
+        return output.getvalue()
+
+    try:
+        st.download_button(
+            label="⬇️ Download Dataset (CSV)",
+            data=get_excel_file(),
+            file_name="Customer_Sentiment_Dataset.xlsx",
+            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            use_container_width=True
+        )
+
+    except Exception as e:
+        st.error("Dataset download nahi ho saka.")
+        st.code(str(e))
 
 with r2:
     st.markdown("""
