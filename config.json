@@ -1,0 +1,12 @@
+{
+    "max_words": 10000,
+    "vocab_size": 10000,
+    "max_length": 100,
+    "embedding_dim": 64,
+    "best_model": "LSTM",
+    "best_threshold": 0.4099999999999998,
+    "sentiment_mapping": {
+        "0": "Negative",
+        "1": "Positive"
+    }
+}
