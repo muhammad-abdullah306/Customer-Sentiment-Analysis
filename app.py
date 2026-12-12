@@ -417,7 +417,7 @@ if st.button("🚀 Analyze Sentiment", type="primary",
                 <div class="{result_class}">
                     {emoji} {sentiment}
                 </div>
-                <h2 style="color:#102a43;">
+                <h2 style="color:#38bdf8 !important; font-weight:800; text-shadow:0 0 10px rgba(56,189,248,0.25);">
                     {confidence:.2f}%
                 </h2>
                 <p class="result-subtitle">Prediction Confidence</p>
