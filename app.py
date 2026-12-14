@@ -610,7 +610,7 @@ with r4:
 
     st.link_button(
         "▶️ Watch Project Video",
-        "https://www.youtube.com/",
+        "https://youtu.be/kLRpT6nCELg",
         use_container_width=True
     )
 
